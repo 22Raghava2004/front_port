@@ -326,7 +326,9 @@ function HomeProjectCarousel({ projects, onOpen }) {
   if (!projects.length) return null;
 
   const project = projects[currentIndex] || projects[0];
-  const isPortrait = project.media_aspect_ratio === "9:16";
+  const isPortrait =
+    (project.home_aspect_ratio || project.modal_aspect_ratio || project.media_aspect_ratio) ===
+    "9:16";
   const goTo = (index) => setCurrentIndex((index + projects.length) % projects.length);
   const mediaLabel =
     project.media_kind === "drive"
