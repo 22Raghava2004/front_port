@@ -33,6 +33,11 @@ export function getDriveThumbnailUrl(url = "", size = "w1200") {
   return id ? `https://drive.google.com/thumbnail?id=${id}&sz=${size}` : url;
 }
 
+export function getDriveDownloadUrl(url = "") {
+  const id = extractDriveFileId(url);
+  return id ? `https://drive.google.com/uc?export=download&id=${id}` : url;
+}
+
 export const SITE_CONFIG = {
   site_title: "Raghava",
   tagline: "Animator. Designer.",
@@ -41,6 +46,8 @@ export const SITE_CONFIG = {
   hero_tags: ["2D Animation", "Visual Design", "Motion"],
   location: "INDIA",
   contact_email: "raghavangowda2004@gmail.com",
+  resume_url:
+    "https://drive.google.com/file/d/1sgHGwCHn26PB4Q1v3V5-dxiFu8ykiAse/view?usp=drivesdk",
   instagram_url: "",
   linkedin_url: "https://www.linkedin.com/in/raghava-n-b68791223/",
   github_url: "https://github.com/22Raghava2004"

@@ -4,6 +4,8 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUpRight,
+  Download,
+  FileText,
   Github,
   Instagram,
   Linkedin,
@@ -22,6 +24,7 @@ import {
   SITE_CONFIG,
   SKILLS_DATA,
   extractDriveFileId,
+  getDriveDownloadUrl,
   getDriveEmbedUrl,
   getDriveThumbnailUrl
 } from "./data/portfolioData.js";
@@ -192,24 +195,67 @@ function Header({ active, setActive, isProjectPage, onNavigate, dayMode, setDayM
   );
 }
 
-function HeroArtwork() {
+function HeroResumePreview() {
+  const [thumbFailed, setThumbFailed] = useState(false);
+  const resumeUrl = SITE_CONFIG.resume_url;
+  if (!resumeUrl) return null;
+
+  const resumeDownloadUrl = getDriveDownloadUrl(resumeUrl);
+  const resumeEmbedUrl = getDriveEmbedUrl(resumeUrl);
+  const resumeThumbUrl = getDriveThumbnailUrl(resumeUrl, "w1400");
+
   return (
-    <div className="hero-visual creative-visual">
-      <div className="creative-glow" />
-      <div className="creative-orbit orbit-one" />
-      <div className="creative-orbit orbit-two" />
-      <div className="creative-orbit orbit-three" />
-      <div className="creative-spark spark-one">✦</div>
-      <div className="creative-spark spark-two">✧</div>
-      <div className="hero-visual-copy">
-        <h2>
-          Ideas shaped into
-          <br />
-          visual stories.
-        </h2>
-        <p>{SITE_CONFIG.tagline}</p>
+    <div className="hero-resume-preview">
+      <div className="hero-resume-bar">
+        <span className="hero-resume-label">
+          <FileText size={15} /> RESUME · PDF PREVIEW
+        </span>
+        <div className="hero-resume-actions">
+          <a
+            className="hero-resume-view"
+            href={resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View full <ArrowUpRight size={14} />
+          </a>
+          <a
+            className="hero-resume-button"
+            href={resumeDownloadUrl}
+            target="_blank"
+            rel="noreferrer"
+            download="Raghava_Resume.pdf"
+          >
+            <Download size={15} /> Download Resume
+          </a>
+        </div>
       </div>
-      <span className="visual-corner">{SITE_CONFIG.kicker}</span>
+
+      <a
+        href={resumeUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="hero-resume-sheet"
+        aria-label="Open full resume PDF in new tab"
+      >
+        {!thumbFailed ? (
+          <img
+            className="hero-resume-image"
+            src={resumeThumbUrl}
+            alt="Raghava Resume preview"
+            onError={() => setThumbFailed(true)}
+          />
+        ) : (
+          <iframe
+            className="hero-resume-iframe"
+            src={resumeEmbedUrl}
+            title="Raghava Resume preview"
+          />
+        )}
+        <div className="hero-resume-fade" aria-hidden="true">
+          <span>Click preview to open full resume</span>
+        </div>
+      </a>
     </div>
   );
 }
@@ -224,7 +270,7 @@ function Hero() {
         transition={transition}
       >
         <div className="hero-kicker">{SITE_CONFIG.kicker}</div>
-        <HeroArtwork />
+        <HeroResumePreview />
         <p className="hero-description">{SITE_CONFIG.hero_description}</p>
         <div className="hero-tags">
           {SITE_CONFIG.hero_tags.map((tag) => (
